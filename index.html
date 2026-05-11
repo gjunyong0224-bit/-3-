@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>중3 과학: 일과 에너지</title>
+  <style>
+    :root {
+      --navy: #243b53;
+      --orange: #f59e0b;
+      --bg: #f5f7fb;
+      --text: #1f2937;
+      --muted: #64748b;
+      --line: #e5e7eb;
+      --blue: #eff6ff;
+      --yellow: #fffbeb;
+      --white: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Noto Sans KR", sans-serif;
+      background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 100%);
+      color: var(--text);
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 24px auto;
+      background: var(--white);
+      border-radius: 22px;
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.12);
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.7);
+    }
+    header {
+      background: var(--navy);
+      color: white;
+      padding: 28px 32px;
+      position: relative;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 30px;
+      letter-spacing: -0.04em;
+    }
+    header p {
+      margin: 10px 0 0;
+      color: #dbeafe;
+      line-height: 1.6;
+      font-size: 15px;
+    }
+    .tabs {
+      display: flex;
+      background: #f1f5f9;
+      border-bottom: 1px solid var(--line);
+    }
+    .tab {
+      flex: 1;
+      border: 0;
+      background: transparent;
+      padding: 15px;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 15px;
+    }
+    .tab.active {
+      background: white;
+      color: var(--navy);
+      border-bottom: 3px solid var(--orange);
+    }
+    .panel { display: none; padding: 28px; }
+    .panel.active { display: block; }
+    .intro {
+      background: var(--yellow);
+      border: 1px solid #fde68a;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .intro h3 { margin: 0 0 10px; color: #92400e; font-size: 17px; }
+    .intro ol { margin: 0; padding-left: 22px; line-height: 1.8; font-size: 14px; }
+    .concepts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .concept {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 13px 14px;
+      font-size: 13px;
+      line-height: 1.55;
+      background: white;
+    }
+    .concept strong { display: block; color: var(--navy); font-size: 14px; margin-bottom: 4px; }
+    .chat {
+      height: 390px;
+      overflow-y: auto;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .bubble {
+      max-width: 82%;
+      margin-bottom: 14px;
+      padding: 13px 16px;
+      border-radius: 18px;
+      line-height: 1.58;
+      white-space: pre-line;
+      font-size: 15px;
+    }
+    .ai { background: #e2e8f0; border-bottom-left-radius: 4px; }
+    .me { background: var(--navy); color: white; margin-left: auto; border-bottom-right-radius: 4px; }
+    .quick { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .quick button {
+      border: 1px solid #bfdbfe;
+      background: var(--blue);
+      color: #1e3a8a;
+      border-radius: 999px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .input-row { display: flex; gap: 10px; }
+    input {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-size: 15px;
+      outline: none;
+    }
+    input:focus { border-color: #93c5fd; box-shadow: 0 0 0 3px rgba(147, 197, 253, 0.25); }
+    #studentName { width: 110px; }
+    #studentInput { flex: 1; }
+    .main-btn, .green-btn, .red-btn {
+      border: 0;
+      border-radius: 12px;
+      padding: 13px 18px;
+      font-weight: 800;
+      cursor: pointer;
+      color: white;
+    }
+    .main-btn { background: var(--navy); }
+    .green-btn { background: #16a34a; }
+    .red-btn { background: #ef4444; }
+    .note {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 18px;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+    .actions { display: flex; gap: 10px; justify-content: flex-end; margin-bottom: 12px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 18px; font-size: 14px; }
+    th, td { border: 1px solid var(--line); padding: 11px; text-align: left; vertical-align: top; }
+    th { background: #f1f5f9; color: var(--navy); }
+    .small { color: var(--muted); font-size: 13px; }
+    @media (max-width: 720px) {
+      .wrap { margin: 0; border-radius: 0; min-height: 100vh; }
+      .panel { padding: 18px; }
+      .input-row { flex-direction: column; }
+      #studentName { width: 100%; }
+      .bubble { max-width: 94%; }
+      .concepts { grid-template-columns: 1fr; }
+      header h1 { font-size: 25px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <h1>중3 과학: 일과 에너지</h1>
+      <p>일상에서 쓰는 ‘일’과 ‘에너지’를 과학의 의미로 다시 생각해 봅시다.</p>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" onclick="showTab('studentPanel', this)">학생 질문창</button>
+      <button class="tab" onclick="showTab('teacherPanelTab', this)">교사용 관리</button>
+    </nav>
+
+    <section id="studentPanel" class="panel active">
+      <div class="intro">
+        <h3>선생님 소개 퀴즈</h3>
+        <ol>
+          <li>저는 집에서 강아지와 고양이를 둘 다 키웁니다.</li>
+          <li>물리, 화학, 생명과학, 지구과학 중 제 전공 과목은 화학입니다.</li>
+          <li>저는 23살입니다.</li>
+          <li>저는 아침에 커피를 마셔야 에너지가 나는 편입니다.</li>
+          <li>저는 예전에 영어학원에서 일한 적이 있습니다.</li>
+        </ol>
+      </div>
+
+      <div class="concepts">
+        <div class="concept"><strong>과학에서의 일</strong>힘을 주고, 물체가 힘의 방향으로 이동할 때</div>
+        <div class="concept"><strong>일의 크기</strong>일(J) = 힘(N) × 힘의 방향으로 이동한 거리(m)</div>
+        <div class="concept"><strong>에너지</strong>일을 할 수 있는 능력</div>
+      </div>
+
+      <div id="chatArea" class="chat">
+        <div class="bubble ai">안녕하세요! 오늘 배운 ‘과학에서의 일’과 ‘에너지’에 대해 질문해 보세요.
+
+예: 가방을 들고 걸어가면 일을 한 건가요?
+예: 왜 일은 힘 곱하기 이동 거리인가요?</div>
+      </div>
+
+      <div class="quick">
+        <button onclick="quickAsk('과학에서 말하는 일은 무엇인가요?')">일의 뜻</button>
+        <button onclick="quickAsk('가방을 들고 걸어가면 일을 한 건가요?')">가방 들고 걷기</button>
+        <button onclick="quickAsk('벽을 세게 밀었는데 움직이지 않으면 일을 한 건가요?')">벽 밀기</button>
+        <button onclick="quickAsk('문을 밀어서 열면 일을 한 건가요?')">문 밀기</button>
+        <button onclick="quickAsk('왜 일은 힘 곱하기 이동 거리인가요?')">왜 곱하나요?</button>
+        <button onclick="quickAsk('에너지는 왜 일을 할 수 있는 능력인가요?')">에너지 뜻</button>
+        <button onclick="quickAsk('커피를 마셔야 에너지가 난다는 말은 과학에서의 에너지와 같은가요?')">일상어 vs 과학어</button>
+        <button onclick="quickAsk('사과가 나무에서 떨어질 때 중력이 한 일은 어떻게 구하나요?')">중력이 한 일</button>
+        <button onclick="quickAsk('자유 낙하 운동에서 속력이 빨라지는 이유는 무엇인가요?')">자유 낙하</button>
+        <button onclick="quickAsk('위치 에너지와 운동 에너지는 무엇인가요?')">위치/운동 에너지</button>
+        <button onclick="quickAsk('위치 에너지와 운동 에너지 문제 하나 내 주세요')">미니 퀴즈</button>
+      </div>
+
+      <div class="input-row">
+        <input id="studentName" type="text" placeholder="이름" />
+        <input id="studentInput" type="text" placeholder="질문을 입력하세요" onkeydown="if(event.key === 'Enter') ask()" />
+        <button class="main-btn" onclick="ask()">질문</button>
+      </div>
+    </section>
+
+    <section id="teacherPanelTab" class="panel">
+      <div id="lock" class="note">
+        <strong>교사용 관리 화면</strong><br />
+        학생 질문 로그를 확인하려면 비밀번호를 입력하세요.
+        <div style="margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap;">
+          <input type="password" id="password" placeholder="비밀번호" />
+          <button class="main-btn" onclick="unlockTeacher()">접속</button>
+        </div>
+        <p class="small">기본 비밀번호: 2026</p>
+      </div>
+
+      <div id="teacherPanel" style="display:none;">
+        <div class="note">
+          <strong>수업 활용 팁</strong><br />
+          학생 질문을 보면서 ‘일상에서의 일/에너지’와 ‘과학에서의 일/에너지’를 구분했는지 확인하세요. 특히 “힘이 작용했는가?”, “힘의 방향으로 이동했는가?”를 기준으로 피드백하면 좋습니다.<br /><br />
+          오늘 범위는 과학에서의 일, 일의 크기, 에너지의 뜻과 관계 중심입니다. 위치 에너지와 운동 에너지는 다음 차시에서 자세히 다루는 것으로 답변되게 설정했습니다.
+        </div>
+        <div class="actions">
+          <button class="green-btn" onclick="downloadCSV()">CSV 저장</button>
+          <button class="red-btn" onclick="clearLogs()">로그 삭제</button>
+        </div>
+        <table>
+          <thead>
+            <tr><th>시간</th><th>학생</th><th>질문</th><th>챗봇 답변</th></tr>
+          </thead>
+          <tbody id="logBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const answerData = [
+      {
+        name: '과학에서의 일',
+        priority: 10,
+        keys: ['과학에서말하는일', '과학적일', '일의뜻', '일의의미', '일이란', '정의', '무엇', '조건'],
+        text: `과학에서 말하는 일은 “물체에 힘을 주고, 그 물체가 힘의 방향으로 이동한 경우”를 말합니다.
+
+정리하면 조건은 2가지예요.
+1. 물체에 힘이 작용해야 합니다.
+2. 물체가 힘의 방향으로 이동해야 합니다.
+
+힘을 주었지만 움직이지 않으면 과학에서 한 일은 0이고, 힘의 방향과 이동 방향이 다르면 그 힘이 한 일도 0으로 봅니다.`
+      },
+      {
+        name: '일상에서의 일',
+        priority: 9,
+        keys: ['영어학원', '학원에서일', '아르바이트', '직업', '회사', '공부', '착한일', '숙제', '일상에서일'],
+        text: `그 말은 일상에서 쓰는 ‘일’입니다.
+
+예를 들어 “영어학원에서 일했다”, “공부를 했다”, “착한 일을 했다”는 말은 일상적인 의미의 일입니다.
+
+하지만 과학에서의 일은 직업이나 노동이 아니라, 물체에 힘을 주어 그 물체가 힘의 방향으로 이동한 경우를 뜻합니다.`
+      },
+      {
+        name: '일상에서의 에너지',
+        priority: 9,
+        keys: ['커피', '기운', '피곤', '에너지가난다', '힘이난다', '일상어', '일상에서에너지'],
+        text: `일상에서 “커피를 마시면 에너지가 난다”는 말은 보통 기운이 나거나 정신이 맑아진다는 뜻입니다.
+
+과학에서 에너지는 조금 더 정확하게 “일을 할 수 있는 능력”이라는 뜻으로 사용합니다.
+
+즉, 일상에서의 에너지와 과학에서의 에너지는 비슷하게 느껴질 수 있지만, 과학에서는 ‘일을 할 수 있는 능력’으로 정의합니다.`
+      },
+      {
+        name: '가방 들고 걷기',
+        priority: 12,
+        keys: ['가방', '들고걷', '들고걸', '복도', '수평으로걷', '들고이동', '들고학교', '들고간'],
+        text: `가방을 들고 수평으로 걸어갈 때, 사람이 가방을 드는 힘은 위쪽 방향입니다. 그런데 가방의 이동 방향은 앞쪽입니다.
+
+힘의 방향인 위쪽으로 이동한 거리는 0이므로, 과학에서 사람이 가방에 한 일은 0입니다.
+
+하지만 가방을 바닥에서 위로 들어 올릴 때는 힘의 방향으로 가방이 이동하므로 일을 한 것입니다.`
+      },
+      {
+        name: '들고 가만히 있기',
+        priority: 11,
+        keys: ['가만히', '들고만', '정지', '서있', '들고서', '안움직', '이동거리0', '0이다'],
+        text: `물체를 들고 가만히 서 있다면 힘은 주고 있지만 물체의 이동 거리가 0입니다.
+
+일의 크기 = 힘 × 힘의 방향으로 이동한 거리이므로, 이동 거리가 0이면 과학에서 한 일도 0입니다.
+
+일상적으로는 힘들 수 있지만, 과학에서 말하는 일과는 구별해야 합니다.`
+      },
+      {
+        name: '벽 밀기',
+        priority: 12,
+        keys: ['벽', '안움직', '움직이지', '밀었는데', '밀어도', '세게밀'],
+        text: `벽을 세게 밀어도 벽이 움직이지 않았다면 이동 거리가 0입니다.
+
+과학에서 일 = 힘 × 힘의 방향으로 이동한 거리입니다.
+따라서 이동 거리가 0이면 한 일도 0입니다.
+
+즉, 힘은 주었지만 과학에서 말하는 일은 하지 않은 것입니다.`
+      },
+      {
+        name: '문 책상 상자 밀기',
+        priority: 10,
+        keys: ['문', '책상', '상자', '수레', '밀어서', '밀면', '열면', '움직이면', '끌면', '당기면'],
+        text: `물체를 밀거나 당겼을 때 물체가 힘의 방향으로 이동했다면 과학에서 일을 한 것입니다.
+
+예를 들어 문을 밀어서 문이 밀리는 방향으로 열렸다면, 손이 문에 일을 한 것입니다.
+
+반대로 힘을 주었는데 물체가 움직이지 않았다면 이동 거리가 0이므로 한 일은 0입니다.`
+      },
+      {
+        name: '공식과 단위',
+        priority: 12,
+        keys: ['공식', '일의크기', '얼마나', '수치화', '계산', 'w=fs', 'fxs', '힘곱하기', '이동거리', 'j', '줄', '단위'],
+        text: `일의 크기는 다음과 같이 구합니다.
+
+일(J) = 힘의 크기(N) × 힘의 방향으로 이동한 거리(m)
+
+같은 거리라면 힘이 클수록 일을 많이 한 것이고, 같은 힘이라면 더 멀리 이동할수록 일을 많이 한 것입니다.
+
+1J은 1N의 힘으로 물체를 힘의 방향으로 1m 이동시켰을 때 한 일의 양입니다.`
+      },
+      {
+        name: '왜 곱하는가',
+        priority: 13,
+        keys: ['왜곱', '왜곱하기', '곱하는이유', '왜곱하나요', '더하기', '곱셈', '왜x'],
+        text: `일의 크기를 곱하기로 나타내는 이유는 힘과 이동 거리가 둘 다 일의 양을 늘리는 요인이기 때문입니다.
+
+기준을 이렇게 정합니다.
+1N의 힘으로 1m 이동시킨 일 = 1J
+
+그러면 1N으로 3m 이동시키면 3J이고, 4N으로 1m 이동시키면 4J입니다.
+힘도 4배, 거리도 3배라면 일은 4 × 3 = 12배가 됩니다.
+
+그래서 일의 크기는 힘 × 힘의 방향으로 이동한 거리로 구합니다.`
+      },
+      {
+        name: '에너지와 일의 관계',
+        priority: 11,
+        keys: ['에너지', '일을할수있는능력', '능력', '관계', '일과에너지', '전환'],
+        text: `에너지는 일을 할 수 있는 능력입니다.
+
+물체에 일을 해 주면 그 물체의 에너지가 증가할 수 있습니다. 반대로 물체가 다른 물체에 일을 하면 그 물체의 에너지는 감소할 수 있습니다.
+
+예를 들어 움직이는 공은 다른 물체를 밀어낼 수 있습니다. 즉, 일을 할 수 있으므로 에너지를 가지고 있다고 볼 수 있습니다.`
+      },
+      {
+        name: '중력이 한 일',
+        priority: 12,
+        keys: ['중력', '사과', '떨어', '낙하', '나무', '높이', '무게', '9.8', '질량', '떨어진높이'],
+        text: `사과가 나무에서 떨어질 때 중력은 사과를 아래쪽으로 끌어당깁니다. 사과도 아래쪽으로 이동하므로 중력은 사과에 일을 한 것입니다.
+
+중력이 한 일 = 중력의 크기 × 떨어진 높이
+
+여기서 중력의 크기는 사과의 무게입니다.
+무게(N) = 질량(kg) × 9.8N/kg
+
+따라서 사과의 질량과 떨어진 높이를 알면 중력이 한 일을 구할 수 있습니다.`
+      },
+      {
+        name: '힘과 이동 방향',
+        priority: 11,
+        keys: ['방향', '힘의방향', '이동방향', '수직', '다르면', '같아야', '성분'],
+        text: `과학에서 일을 판단할 때는 힘의 방향과 이동 방향을 함께 봅니다.
+
+힘의 방향과 물체의 이동 방향이 같으면 일을 한 것입니다.
+힘의 방향으로 이동한 거리가 없으면 그 힘이 한 일은 0입니다.
+
+예를 들어 가방을 들고 앞으로 걸을 때, 드는 힘은 위쪽이고 이동은 앞쪽이므로 가방을 드는 힘이 한 일은 0입니다.`
+      },
+      {
+        name: '예시와 퀴즈',
+        priority: 8,
+        keys: ['예시', '예를', '사례', '상황', '문제내줘', '퀴즈'],
+        text: `과학에서 일을 한 예와 하지 않은 예를 비교해 볼게요.
+
+일을 한 경우
+1. 책상을 밀었더니 책상이 밀리는 방향으로 움직였다.
+2. 공을 발로 찼더니 공이 날아갔다.
+3. 바닥의 가방을 위로 들어 올렸다.
+
+일을 하지 않은 경우
+1. 벽을 밀었지만 벽이 움직이지 않았다.
+2. 가방을 들고 수평으로 걸어갔다.
+3. 물체를 들고 가만히 서 있었다.
+
+기준은 항상 “힘의 방향으로 이동했는가?”입니다.`
+      },
+      {
+        name: '자유 낙하 운동',
+        priority: 10,
+        keys: ['자유낙하', '떨어지는물체', '낙하운동', '속력이빨라', '속력증가', '중력만', '공기저항', '진공'],
+        text: `자유 낙하 운동은 정지해 있던 물체가 중력만을 받아 아래로 떨어지면서 속력이 점점 빨라지는 운동입니다.
+
+속력이 빨라지는 이유는 물체의 운동 방향과 같은 아래쪽 방향으로 중력이 계속 작용하기 때문입니다.
+
+공기 저항이 없다면 물체의 질량, 크기, 모양과 관계없이 모든 물체는 같은 빠르기로 속력이 증가합니다. 이때 속력은 1초마다 약 9.8m/s씩 증가합니다.`
+      },
+      {
+        name: '중력과 무게',
+        priority: 10,
+        keys: ['무게', '중력의크기', '9.8n', '9.8n/kg', '중력가속도', '질량과무게'],
+        text: `중력의 크기는 물체의 무게입니다.
+
+무게(N) = 질량(kg) × 9.8N/kg
+
+예를 들어 질량이 1kg인 물체의 무게는 약 9.8N이고, 질량이 2kg인 물체의 무게는 약 19.6N입니다.
+
+따라서 중력은 항상 9.8N이 아니라, 물체의 질량에 따라 달라집니다.`
+      },
+      {
+        name: '일이 0인 경우 정리',
+        priority: 12,
+        keys: ['일이0', '한일이0', '0인경우', '일을하지않은', '일아닌경우'],
+        text: `과학에서 한 일이 0인 경우는 대표적으로 세 가지입니다.
+
+1. 이동 거리가 0인 경우
+예: 벽을 밀었지만 벽이 움직이지 않음, 물체를 들고 가만히 서 있음
+
+2. 물체에 작용한 힘이 0인 경우
+예: 마찰이 없는 얼음판에서 물체가 일정한 속력으로 이동함
+
+3. 힘의 방향과 이동 방향이 수직인 경우
+예: 가방을 들고 평지를 걸어감
+
+핵심 기준은 “힘의 방향으로 이동한 거리가 있는가?”입니다.`
+      },
+      {
+        name: '위치 에너지와 운동 에너지',
+        priority: 10,
+        keys: ['위치에너지', '운동에너지', '역학적에너지', '높은곳', '움직이는물체'],
+        text: `중력에 의한 위치 에너지는 중력이 작용하는 공간에서 높은 곳에 있는 물체가 가지는 에너지입니다.
+예: 높은 곳에 고여 있는 물, 높은 곳에 매달린 쇠뭉치
+
+운동 에너지는 운동하고 있는 물체가 가지는 에너지입니다.
+예: 달리는 자동차, 굴러가는 축구공, 움직이는 배
+
+높은 곳에 있으면 위치 에너지, 움직이고 있으면 운동 에너지를 가지고 있다고 생각하면 됩니다.`
+      },
+      {
+        name: '놀이 기구 에너지',
+        priority: 10,
+        keys: ['자이로드롭', '회전목마', '범퍼카', '롤러코스터', '바이킹', '놀이기구'],
+        text: `놀이 기구로 위치 에너지와 운동 에너지를 구분해 볼 수 있습니다.
+
+자이로드롭이 꼭대기에서 정지해 있을 때: 위치 에너지만 가짐
+움직이고 있는 회전목마: 위치 에너지와 운동 에너지를 둘 다 가짐
+범퍼카: 주로 운동 에너지를 가짐
+롤러코스터와 바이킹: 높이와 운동 상태가 계속 변하므로 위치 에너지와 운동 에너지가 함께 변함
+
+기준은 “높은 곳에 있는가?”, “움직이고 있는가?”입니다.`
+      },
+      {
+        name: '위치 에너지 크기',
+        priority: 11,
+        keys: ['위치에너지크기', 'mgh', '질량높이', '높을수록', '질량이클수록', '기준면', '기준점'],
+        text: `중력에 의한 위치 에너지는 물체의 질량과 높이에 비례합니다.
+
+질량이 클수록 위치 에너지가 커집니다.
+높이가 높을수록 위치 에너지가 커집니다.
+
+또 위치 에너지는 기준면을 어디로 잡느냐에 따라 달라집니다. 기준면에서는 위치 에너지를 0으로 봅니다.
+
+예를 들어 1m 높이 선반 위의 1kg 인형은 바닥을 기준으로 하면 9.8J, 선반 면을 기준으로 하면 0J입니다.`
+      },
+      {
+        name: '운동 에너지 크기',
+        priority: 11,
+        keys: ['운동에너지크기', '속력제곱', '속력²', '속력의제곱', '질량에비례', '운동에너지비'],
+        text: `운동 에너지는 물체의 질량에 비례하고, 속력의 제곱에 비례합니다.
+
+질량이 클수록 운동 에너지가 커집니다.
+속력이 클수록 운동 에너지가 커집니다.
+특히 속력이 2배가 되면 운동 에너지는 4배가 됩니다.
+
+예를 들어 같은 질량의 물체가 A 지점에서 2m/s, B 지점에서 4m/s로 움직이면 운동 에너지의 비는 2² : 4² = 4 : 16 = 1 : 4입니다.`
+      },
+      {
+        name: '미니 퀴즈',
+        priority: 9,
+        keys: ['문제하나', '문제내', '미니퀴즈', '퀴즈내', '쪽지시험'],
+        text: `좋아요. 미니 퀴즈입니다.
+
+1. 다음 중 과학에서 일을 한 경우는 어느 것일까요?
+① 책을 들어 올려 책장에 꽂는다.
+② 물체를 들고 가만히 서 있다.
+
+2. 가방을 들고 평지를 걸어갈 때 사람이 가방에 한 일이 0인 이유는 무엇일까요?
+
+3. 질량 5kg인 물체가 2m 떨어졌을 때 중력이 한 일은 몇 J일까요?
+
+정답이 궁금하면 “정답 알려줘”라고 질문해 보세요.`
+      },
+      {
+        name: '미니 퀴즈 정답',
+        priority: 13,
+        keys: ['정답알려줘', '퀴즈정답', '답알려줘'],
+        text: `미니 퀴즈 정답입니다.
+
+1. 정답: ①
+책을 들어 올리면 힘의 방향으로 책이 이동했으므로 일을 한 것입니다.
+
+2. 가방을 드는 힘은 위쪽이고, 가방의 이동 방향은 앞쪽입니다. 힘의 방향으로 이동한 거리가 0이므로 사람이 가방에 한 일은 0입니다.
+
+3. 질량 5kg 물체의 무게는 5 × 9.8 = 49N입니다.
+중력이 한 일 = 49N × 2m = 98J입니다.`
+      }
+    ];
+
+    let logs = JSON.parse(localStorage.getItem('workEnergyLogs') || '[]');
+    renderLogs();
+
+    function showTab(id, button) {
+      document.querySelectorAll('.panel').forEach(function(panel) { panel.classList.remove('active'); });
+      document.querySelectorAll('.tab').forEach(function(tab) { tab.classList.remove('active'); });
+      document.getElementById(id).classList.add('active');
+      button.classList.add('active');
+    }
+
+    function quickAsk(text) {
+      document.getElementById('studentInput').value = text;
+      ask();
+    }
+
+    function ask() {
+      const name = document.getElementById('studentName').value.trim() || '익명';
+      const question = document.getElementById('studentInput').value.trim();
+      if (!question) return;
+      addBubble('me', question);
+      document.getElementById('studentInput').value = '';
+      const answer = findAnswer(question);
+      setTimeout(function() {
+        addBubble('ai', answer);
+        saveLog(name, question, answer);
+      }, 250);
+    }
+
+    function clean(text) {
+      let value = String(text).toLowerCase();
+      const removeList = [' ', '.', ',', '?', '!', '~', '`', '"', "'", '“', '”', '‘', '’', '(', ')', '[', ']', '{', '}', ':', ';', '·', 'ㆍ'];
+      removeList.forEach(function(ch) { value = value.split(ch).join(''); });
+      value = value.split('했어요').join('').split('했나요').join('').split('인가요').join('').split('이에요').join('').split('예요').join('').split('합니다').join('').split('해요').join('').split('나요').join('').split('까').join('');
+      value = value.split('×').join('곱하기').split('✕').join('곱하기').split('x').join('곱하기');
+      return value;
+    }
+
+    function findAnswer(question) {
+      const calcAnswer = tryCalculation(question);
+      if (calcAnswer) return calcAnswer;
+      const q = clean(question);
+      let best = null;
+      let bestScore = 0;
+      answerData.forEach(function(item) {
+        let score = 0;
+        item.keys.forEach(function(key) {
+          if (q.includes(clean(key))) score = score + 1;
+        });
+        score = score + item.priority * 0.01;
+        if (score > bestScore) {
+          bestScore = score;
+          best = item;
+        }
+      });
+      if (best && bestScore >= 1) return best.text;
+      return `좋은 질문이에요. 오늘 수업의 기준으로 차근차근 판단해 봅시다.
+
+1. 어떤 물체에 힘이 작용했나요?
+2. 그 물체가 힘의 방향으로 이동했나요?
+3. 힘의 방향으로 이동한 거리가 있나요?
+
+두 조건, 즉 힘과 힘의 방향 이동이 모두 있으면 과학에서 일을 한 것입니다. 더 정확한 답이 필요하면 “누가 무엇을 어느 방향으로 밀었는지/들었는지”를 함께 적어 주세요.`;
+    }
+
+    function numberBeforeUnit(text, unit) {
+      const lower = String(text).toLowerCase().split(' ').join('');
+      const pos = lower.indexOf(unit);
+      if (pos < 0) return null;
+      let start = pos - 1;
+      while (start >= 0 && '0123456789.'.includes(lower[start])) start = start - 1;
+      const raw = lower.slice(start + 1, pos);
+      const num = Number(raw);
+      if (Number.isNaN(num)) return null;
+      return num;
+    }
+
+    function tryCalculation(question) {
+      const q = String(question).toLowerCase();
+      const force = numberBeforeUnit(q, 'n');
+      const meter = numberBeforeUnit(q, 'm');
+      if (force !== null && meter !== null && (q.includes('계산') || q.includes('몇') || q.includes('일'))) {
+        const work = force * meter;
+        return `일의 크기는 힘 × 힘의 방향으로 이동한 거리입니다.
+
+${force}N × ${meter}m = ${pretty(work)}J
+
+따라서 한 일의 양은 ${pretty(work)}J입니다.`;
+      }
+      const mass = numberBeforeUnit(q, 'kg');
+      if (mass !== null && meter !== null && (q.includes('중력') || q.includes('무게') || q.includes('떨어') || q.includes('들어'))) {
+        const weight = mass * 9.8;
+        const work = weight * meter;
+        return `질량이 ${mass}kg인 물체의 무게는 다음과 같습니다.
+
+무게 = 질량 × 9.8 = ${mass} × 9.8 = ${pretty(weight)}N
+
+힘의 방향으로 ${meter}m 이동했다면,
+일 = 힘 × 이동 거리 = ${pretty(weight)}N × ${meter}m = ${pretty(work)}J
+
+따라서 한 일의 양은 ${pretty(work)}J입니다.`;
+      }
+      return null;
+    }
+
+    function pretty(num) {
+      if (Number.isInteger(num)) return String(num);
+      return String(Math.round(num * 100) / 100);
+    }
+
+    function addBubble(type, text) {
+      const area = document.getElementById('chatArea');
+      const bubble = document.createElement('div');
+      bubble.className = 'bubble ' + type;
+      bubble.textContent = text;
+      area.appendChild(bubble);
+      area.scrollTop = area.scrollHeight;
+    }
+
+    function saveLog(name, question, answer) {
+      logs.unshift({ time: new Date().toLocaleString('ko-KR'), name: name, question: question, answer: answer });
+      localStorage.setItem('workEnergyLogs', JSON.stringify(logs));
+      renderLogs();
+    }
+
+    function renderLogs() {
+      const body = document.getElementById('logBody');
+      if (!body) return;
+      body.innerHTML = '';
+      logs.forEach(function(log) {
+        const row = document.createElement('tr');
+        row.innerHTML = '<td>' + safe(log.time) + '</td><td>' + safe(log.name) + '</td><td>' + safe(log.question) + '</td><td>' + safe(log.answer) + '</td>';
+        body.appendChild(row);
+      });
+    }
+
+    function unlockTeacher() {
+      if (document.getElementById('password').value === '2026') {
+        document.getElementById('lock').style.display = 'none';
+        document.getElementById('teacherPanel').style.display = 'block';
+      } else {
+        alert('비밀번호가 틀렸습니다.');
+      }
+    }
+
+    function downloadCSV() {
+      const enter = String.fromCharCode(10);
+      let csv = String.fromCharCode(65279) + '시간,학생,질문,챗봇답변' + enter;
+      logs.forEach(function(log) {
+        csv = csv + '"' + csvSafe(log.time) + '","' + csvSafe(log.name) + '","' + csvSafe(log.question) + '","' + csvSafe(log.answer) + '"' + enter;
+      });
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = '중3_과학_일과에너지_학생질문로그.csv';
+      link.click();
+    }
+
+    function clearLogs() {
+      if (!confirm('학생 질문 로그를 삭제할까요?')) return;
+      logs = [];
+      localStorage.removeItem('workEnergyLogs');
+      renderLogs();
+    }
+
+    function csvSafe(text) {
+      return String(text).split('"').join('""').split(String.fromCharCode(10)).join(' ');
+    }
+
+    function safe(text) {
+      return String(text).split('&').join('&amp;').split('<').join('&lt;').split('>').join('&gt;').split('"').join('&quot;').split("'").join('&#039;');
+    }
+  </script>
+</body>
+</html>
